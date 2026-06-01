@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Hukum Newton</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- TOP NAVIGATION BAR (Always visible except on Cover) -->
+    <header id="top-nav" class="hidden bg-white border-b border-slate-200 sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-lg">
+                    <i class="fa-solid fa-apple-whole"></i>
+                </div>
+                <span class="font-bold text-slate-800 text-lg hidden sm:inline">Fisika: Hukum Newton</span>
+                <span class="font-bold text-slate-800 text-sm bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full border border-indigo-100" id="topic-badge">Materi</span>
+            </div>
+            
+            <button onclick="goToPage('cover')" class="flex items-center space-x-2 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 px-4 py-2 rounded-xl transition duration-200 font-semibold text-sm">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center">
+
+        <!-- ========================================== -->
+        <!-- 1. COVER PAGE                              -->
+        <!-- ========================================== -->
+        <section id="page-cover" class="block transition-all duration-300">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-10 rounded-3xl shadow-xl shadow-slate-100 border border-slate-100">
+                
+                <!-- Left Content -->
+                <div class="md:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-indigo-100">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Media Pembelajaran Interaktif</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                        Hukum <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Newton</span>
+                    </h1>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Selamat datang di modul interaktif Fisika Dinamika Gerak. Di sini kita akan mempelajari penyebab benda bergerak dan hubungan antarbesaran dalam dinamika menggunakan simulasi yang menarik!
+                    </p>
+
+                    <!-- Learning Objectives Card -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 space-y-3">
+                        <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-indigo-600"></i>
+                            Tujuan Pembelajaran:
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <span class="bg-indigo-100 text-indigo-700 rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                                <span>Peserta didik dapat mendeskripsikan penyebab dari benda bergerak.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="bg-indigo-100 text-indigo-700 rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                                <span>Peserta didik mampu mendeskripsikan hubungan antara besaran-besaran dalam dinamika (Gaya, Massa, dan Percepatan).</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Button Start -->
+                    <div>
+                        <button onclick="goToPage('materi-1')" class="group inline-flex items-center justify-center gap-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-indigo-200 hover:shadow-indigo-300 transition-all duration-200 transform hover:-translate-y-0.5 w-full sm:w-auto text-lg">
+                            <span>Mulai Belajar</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Visual (SVG Illustration of Newton & Apple/Forces) -->
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[340px] aspect-square bg-gradient-to-tr from-indigo-50 to-violet-50 rounded-full flex items-center justify-center border border-indigo-100/50 shadow-inner">
+                        <!-- Orbit Rings Effect -->
+                        <div class="absolute inset-4 rounded-full border border-dashed border-indigo-200 animate-[spin_40s_linear_infinite]"></div>
+                        
+                        <!-- Floating Items (Apple and Physics Elements) -->
+                        <div class="absolute top-8 left-8 bg-white p-3 rounded-2xl shadow-md border border-slate-100 animate-[bounce_3s_ease-in-out_infinite]">
+                            <span class="text-3xl">🍎</span>
+                        </div>
+                        <div class="absolute bottom-10 right-4 bg-white p-3 rounded-2xl shadow-md border border-slate-100 animate-[bounce_4s_ease-in-out_infinite_1s]">
+                            <span class="font-bold text-indigo-600 text-lg">F = m.a</span>
+                        </div>
+                        <div class="absolute top-1/2 -right-2 bg-white p-2.5 rounded-full shadow-md border border-slate-100 animate-[pulse_2s_infinite]">
+                            <i class="fa-solid fa-arrow-right text-emerald-500 text-xl"></i>
+                        </div>
+
+                        <!-- Central SVG Graphic (Sir Isaac Newton and Apple Tree branch Concept) -->
+                        <svg class="w-2/3 h-2/3" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Ground / Hill -->
+                            <path d="M20 160 C 80 140, 120 170, 180 160" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Apple Tree trunk & Branch -->
+                            <path d="M40 160 L40 100 Q40 60 80 60" stroke="#854d0e" stroke-width="8" stroke-linecap="round"/>
+                            <!-- Leaves -->
+                            <path d="M60 40 C 90 20, 110 50, 90 70 C 70 80, 50 60, 60 40 Z" fill="#16a34a" opacity="0.8"/>
+                            <path d="M40 50 C 60 30, 80 60, 60 75 Z" fill="#15803d" opacity="0.9"/>
+                            <!-- Hanging Apple -->
+                            <circle cx="80" cy="75" r="8" fill="#dc2626"/>
+                            <path d="M80 67 Q82 63 80 61" stroke="#15803d" stroke-width="2"/>
+                            <!-- Physics Block on ground -->
+                            <rect x="110" y="125" width="45" height="30" rx="4" fill="#6366f1"/>
+                            <!-- Force Arrow pulling block -->
+                            <path d="M155 140 L185 140" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M178 135 L185 140 L178 145" stroke="#10b981" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+                            <text x="162" y="128" fill="#10b981" font-size="12" font-weight="bold">F (Gaya)</text>
+                            <!-- Mass text on block -->
+                            <text x="123" y="144" fill="#ffffff" font-size="11" font-weight="bold">m</text>
+                            <!-- Falling dotted line for apple -->
+                            <path d="M80 85 L80 130" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M77 125 L80 130 L83 125" stroke="#94a3b8" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- 2. MATERI PAGE 1: PENGANTAR DINAMIKA       -->
+        <!-- ========================================== -->
+        <section id="page-materi-1" class="hidden transition-all duration-300">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 space-y-6">
+                <!-- Header Materi -->
+                <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Bagian 1: Pengantar Dinamika</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950">Mengapa Benda Dapat Bergerak?</h2>
+                    </div>
+                    <span class="text-sm font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">Halaman 1 dari 5</span>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <!-- Text -->
+                    <div class="md:col-span-7 space-y-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+                        <p>
+                            Pernahkah kamu memikirkan mengapa bola yang diam tiba-tiba menggelinding setelah ditendang? Atau mengapa sepeda yang kita kayuh bisa melaju kencang dan berhenti saat kita mengerem?
+                        </p>
+                        <p class="font-semibold text-slate-800">
+                            Kuncinya ada pada konsep <span class="text-indigo-600 underline decoration-indigo-300 decoration-2">Gaya</span>!
+                        </p>
+                        <p>
+                            Dalam ilmu Fisika, <strong>gaya</strong> didefinisikan sebagai tarikan atau dorongan yang diberikan pada suatu benda. Gaya merupakan <strong>besaran vektor</strong> (memiliki nilai dan arah) yang menjadi <strong>penyebab utama</strong> perubahan keadaan gerak suatu benda.
+                        </p>
+                        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                            <p class="text-sm text-amber-800 font-medium">
+                                <i class="fa-solid fa-circle-info mr-1.5"></i>
+                                <strong>Kesimpulan Penting (TP-1):</strong> Penyebab dari benda bergerak (atau berubah kecepatannya) adalah adanya <strong>Gaya Luar Netto</strong> yang bekerja pada benda tersebut. Tanpa adanya gaya eksternal, benda tidak akan dapat merubah kondisi geraknya sendiri!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Box (Interactive Pull/Push Demo) -->
+                    <div class="md:col-span-5 bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col items-center">
+                        <span class="text-xs font-bold text-slate-400 mb-3 uppercase">Simulasi Interaktif: Tarikan & Dorongan</span>
+                        
+                        <!-- Interactive Canvas Area -->
+                        <div class="w-full bg-white h-44 rounded-xl border border-slate-200 relative overflow-hidden flex items-center justify-center" id="demo-box-1">
+                            <!-- Ground -->
+                            <div class="absolute bottom-0 left-0 right-0 h-4 bg-slate-200"></div>
+                            
+                            <!-- Object (Box) -->
+                            <div id="interactive-box" class="w-20 h-20 bg-indigo-600 rounded-lg absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col justify-center items-center text-white font-bold text-xs shadow-md transition-all duration-300">
+                                <span>KOTAK</span>
+                                <span class="text-[10px] font-normal" id="box-state">Diam</span>
+                            </div>
+
+                            <!-- Force Vectors Overlay -->
+                            <div id="vector-right" class="hidden absolute left-1/2 bottom-14 w-20 h-1 bg-emerald-500 flex items-center justify-end">
+                                <span class="text-[10px] font-bold text-emerald-600 -translate-y-4">Dorong (+)</span>
+                                <div class="w-3 h-3 bg-emerald-500 rotate-45 -mr-1"></div>
+                            </div>
+                            <div id="vector-left" class="hidden absolute right-1/2 bottom-14 w-20 h-1 bg-rose-500 flex items-center justify-start">
+                                <span class="text-[10px] font-bold text-rose-600 -translate-y-4">Tarik (-)</span>
+                                <div class="w-3 h-3 bg-rose-500 rotate-45 -ml-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- Buttons to trigger interactive action -->
+                        <div class="flex gap-2 mt-4 w-full">
+                            <button onclick="triggerForce('left')" class="flex-1 py-2 px-3 bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold rounded-xl transition duration-150">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Tarik ke Kiri
+                            </button>
+                            <button onclick="triggerForce('reset')" class="py-2 px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition duration-150">
+                                Reset
+                            </button>
+                            <button onclick="triggerForce('right')" class="flex-1 py-2 px-3 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 text-xs font-bold rounded-xl transition duration-150">
+                                Dorong ke Kanan <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-2 text-center">Klik tombol di atas untuk melihat bagaimana Gaya luar mengubah arah gerak kotak yang diam!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- 3. MATERI PAGE 2: HUKUM 1 NEWTON           -->
+        <!-- ========================================== -->
+        <section id="page-materi-2" class="hidden transition-all duration-300">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 space-y-6">
+                <!-- Header -->
+                <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Bagian 2: Kelembaman</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950">Hukum I Newton (Inersia)</h2>
+                    </div>
+                    <span class="text-sm font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">Halaman 2 dari 5</span>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    
+                    <!-- Left Column: Formula Image Render (SVG) and Explanation -->
+                    <div class="md:col-span-5 space-y-4 flex flex-col justify-center">
+                        <span class="text-xs font-bold text-slate-400 text-center uppercase">Gambar Rumus Hukum I Newton</span>
+                        
+                        <!-- RENDERED FORMULA IMAGE -->
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-indigo-100 flex flex-col items-center justify-center space-y-2 shadow-inner">
+                            <!-- SVG Formula Representation -->
+                            <svg class="w-full max-w-[200px]" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="160" height="80" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+                                <!-- Sigma Character (Σ) -->
+                                <path d="M50 25 L75 25 L60 40 L75 55 L50 55" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- F Character -->
+                                <path d="M85 25 L105 25 M85 38 L100 38 M85 25 L85 55" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Equals and Zero -->
+                                <path d="M115 35 L127 35 M115 45 L127 45" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                                <ellipse cx="142" cy="40" rx="8" ry="15" stroke="#1e293b" stroke-width="3"/>
+                            </svg>
+                            <span class="text-xs font-semibold text-slate-500">Persamaan Keadaan Seimbang (ΣF = 0)</span>
+                        </div>
+
+                        <div class="bg-indigo-50 p-4 rounded-xl text-indigo-800 text-sm">
+                            <strong>Konsep Utama:</strong> Hukum I menyatakan jika gaya netto nol, maka benda diam akan tetap diam, dan benda bergerak akan terus bergerak dengan kecepatan konstan.
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Detail Content -->
+                    <div class="md:col-span-7 space-y-4 text-slate-600 text-sm sm:text-base">
+                        <p>
+                            Sering disebut juga dengan <strong>Hukum Kelembaman</strong> atau <strong>Inersia</strong>. Kelembaman adalah sifat alami benda untuk mempertahankan kondisi awalnya.
+                        </p>
+                        <p class="font-semibold text-slate-800">Contoh Fenomena Sehari-hari:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Saat kita berada di dalam bus yang melaju cepat, kemudian tiba-tiba direm mendadak, tubuh kita akan <strong>terdorong ke depan</strong> demi mempertahankan gerak maju kita.</li>
+                            <li>Sebaliknya, saat mobil yang kita tumpangi tiba-tiba melaju dari keadaan diam, tubuh kita akan <strong>tersentak ke belakang</strong>.</li>
+                        </ul>
+                        <p>
+                            Hal ini membuktikan bahwa benda cenderung ingin mempertahankan keadaannya saat tidak ada gaya eksternal yang mengaturnya secara paksa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- 4. MATERI PAGE 3: HUKUM II NEWTON          -->
+        <!-- ========================================== -->
+        <section id="page-materi-3" class="hidden transition-all duration-300">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 space-y-6">
+                <!-- Header -->
+                <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Bagian 3: Hubungan Besaran Dinamika</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950">Hukum II Newton (F = m.a)</h2>
+                    </div>
+                    <span class="text-sm font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">Halaman 3 dari 5</span>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- Left Content text -->
+                    <div class="lg:col-span-7 space-y-4 text-slate-600 text-sm sm:text-base">
+                        <p>
+                            Jika gaya total yang bekerja pada benda tidak bernilai nol, apa yang terjadi? Benda akan mengalami <strong>percepatan</strong> (kecepatan berubah)!
+                        </p>
+                        <p>
+                            Hukum II Newton mendefinisikan hubungan kuantitatif antarbesaran dinamika:
+                        </p>
+                        <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl text-indigo-900 text-xs sm:text-sm">
+                            <em>"Percepatan yang dihasilkan oleh gaya yang bekerja pada suatu benda sebanding dengan gaya total tersebut, dan berbanding terbalik dengan massa benda."</em>
+                        </div>
+
+                        <!-- Hubungan Besaran (TP-2) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <div>
+                                <span class="font-bold text-indigo-600"><i class="fa-solid fa-up-long"></i> Hubungan Sebanding:</span>
+                                <p>Semakin <strong>Besar Gaya (F)</strong> yang diberikan, maka <strong>Percepatan (a)</strong> juga akan semakin <strong>Besar</strong>.</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-rose-600"><i class="fa-solid fa-down-long"></i> Hubungan Terbalik:</span>
+                                <p>Semakin <strong>Besar Massa (m)</strong> benda, maka <strong>Percepatan (a)</strong> akan semakin <strong>Kecil</strong> (untuk gaya yang sama).</p>
+                            </div>
+                        </div>
+
+                        <!-- NEW: TABEL HUBUNGAN BESARAN (F, m, a) -->
+                        <div class="space-y-2 mt-4">
+                            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-table text-indigo-600"></i>
+                                Tabel Analisis Hubungan Besaran Dinamika
+                            </h4>
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                                    <thead class="bg-slate-100">
+                                        <tr>
+                                            <th class="px-3.5 py-2.5 text-left font-bold text-slate-700">Percobaan (Baris)</th>
+                                            <th class="px-3.5 py-2.5 text-left font-bold text-indigo-700">Gaya (F) [Newton]</th>
+                                            <th class="px-3.5 py-2.5 text-left font-bold text-emerald-700">Massa (m) [kg]</th>
+                                            <th class="px-3.5 py-2.5 text-left font-bold text-violet-700">Percepatan (a) [m/s²]</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-slate-100">
+                                        <tr class="hover:bg-indigo-50/25 transition">
+                                            <td class="px-3.5 py-2 text-slate-500 font-medium">1. Kondisi Awal</td>
+                                            <td class="px-3.5 py-2 text-indigo-600 font-semibold">10 N</td>
+                                            <td class="px-3.5 py-2 text-emerald-600">2 kg</td>
+                                            <td class="px-3.5 py-2 text-violet-700 font-bold bg-indigo-50/30">5 m/s²</td>
+                                        </tr>
+                                        <tr class="hover:bg-indigo-50/25 transition">
+                                            <td class="px-3.5 py-2 text-slate-500 font-medium">2. Gaya Naik 2x</td>
+                                            <td class="px-3.5 py-2 text-indigo-600 font-semibold">20 N <span class="text-[10px] text-indigo-400 block">(Diperbesar)</span></td>
+                                            <td class="px-3.5 py-2 text-emerald-600">2 kg <span class="text-[10px] text-slate-400 block">(Tetap)</span></td>
+                                            <td class="px-3.5 py-2 text-violet-700 font-bold bg-indigo-50/30">10 m/s² <span class="text-[10px] text-indigo-500 block">(Ikut Naik 2x)</span></td>
+                                        </tr>
+                                        <tr class="hover:bg-indigo-50/25 transition">
+                                            <td class="px-3.5 py-2 text-slate-500 font-medium">3. Massa Naik 2.5x</td>
+                                            <td class="px-3.5 py-2 text-indigo-600 font-semibold">10 N <span class="text-[10px] text-slate-400 block">(Tetap)</span></td>
+                                            <td class="px-3.5 py-2 text-emerald-600">5 kg <span class="text-[10px] text-emerald-500 block">(Diperbesar)</span></td>
+                                            <td class="px-3.5 py-2 text-violet-700 font-bold bg-indigo-50/30">2 m/s² <span class="text-[10px] text-rose-500 block">(Turun Berlawanan)</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="text-[11px] text-slate-400 italic">Perhatikan: Ketika Gaya (F) diperbesar (Baris 2), Percepatan (a) ikut membesar. Sebaliknya, saat Massa (m) diperbesar (Baris 3), Percepatan (a) justru mengecil.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Formula Image & Interactive Slider (TP-2) -->
+                    <div class="lg:col-span-5 space-y-4 flex flex-col justify-center">
+                        <span class="text-xs font-bold text-slate-400 text-center uppercase">Gambar Rumus Hukum II Newton</span>
+                        
+                        <!-- RENDERED FORMULA IMAGE -->
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-indigo-100 flex flex-col items-center justify-center space-y-2 shadow-inner">
+                            <svg class="w-full max-w-[200px]" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="160" height="80" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+                                <!-- F Character -->
+                                <path d="M35 25 L55 25 M35 38 L50 38 M35 25 L35 55" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Equals (=) -->
+                                <path d="M68 35 L80 35 M68 45 L80 45" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                                <!-- m Character -->
+                                <path d="M92 55 L92 35 Q96 30 102 35 Q108 30 114 35 L114 55" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- dot (.) -->
+                                <circle cx="122" cy="48" r="2.5" fill="#1e293b"/>
+                                <!-- a Character -->
+                                <path d="M142 55 Q132 55 132 45 Q132 35 142 35 L142 55 M142 43 Q142 40 142 35" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="text-[11px] text-slate-500 font-medium">Keterangan: F = Gaya (N), m = Massa (kg), a = Percepatan (m/s²)</span>
+                        </div>
+
+                        <!-- Interactive Simulator for TP-2 -->
+                        <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100/50 space-y-3">
+                            <h4 class="text-xs font-bold text-indigo-800 text-center uppercase">Eksperimen Nilai Dinamika</h4>
+                            
+                            <!-- Slider Gaya -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-medium text-slate-600">
+                                    <span>Gaya (F): <strong id="val-force">10</strong> N</span>
+                                </div>
+                                <input type="range" id="slider-force" min="2" max="20" value="10" step="1" oninput="updateTP2Sim()" class="w-full accent-indigo-600 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <!-- Slider Massa -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-medium text-slate-600">
+                                    <span>Massa (m): <strong id="val-mass">2</strong> kg</span>
+                                </div>
+                                <input type="range" id="slider-mass" min="1" max="5" value="2" step="0.5" oninput="updateTP2Sim()" class="w-full accent-emerald-600 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <!-- Output Percepatan -->
+                            <div class="bg-white p-2.5 rounded-lg border border-indigo-200/50 text-center">
+                                <p class="text-xs font-semibold text-slate-500">Hasil Percepatan (a = F/m):</p>
+                                <p class="text-xl font-black text-indigo-700" id="val-accel">5.00 m/s²</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- 5. MATERI PAGE 4: HUKUM III NEWTON         -->
+        <!-- ========================================== -->
+        <section id="page-materi-4" class="hidden transition-all duration-300">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 space-y-6">
+                <!-- Header -->
+                <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Bagian 4: Gaya Interaksi</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950">Hukum III Newton (Aksi-Reaksi)</h2>
+                    </div>
+                    <span class="text-sm font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">Halaman 4 dari 5</span>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <!-- Left Column: Formula Image -->
+                    <div class="md:col-span-5 space-y-4 flex flex-col justify-center">
+                        <span class="text-xs font-bold text-slate-400 text-center uppercase">Gambar Rumus Hukum III Newton</span>
+                        
+                        <!-- RENDERED FORMULA IMAGE -->
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-indigo-100 flex flex-col items-center justify-center space-y-2 shadow-inner">
+                            <svg class="w-full max-w-[200px]" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="160" height="80" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+                                <!-- F Aksi -->
+                                <path d="M15 25 L35 25 M15 38 L30 38 M15 25 L15 55" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+                                <text x="21" y="55" fill="#4f46e5" font-size="8" font-weight="bold">aksi</text>
+                                
+                                <!-- Equals (=) -->
+                                <path d="M48 35 L58 35 M48 43 L58 43" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                                
+                                <!-- Minus (-) -->
+                                <path d="M68 39 L78 39" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                                
+                                <!-- F Reaksi -->
+                                <path d="M88 25 L108 25 M88 38 L103 38 M88 25 L88 55" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                                <text x="94" y="55" fill="#ef4444" font-size="8" font-weight="bold">reaksi</text>
+                            </svg>
+                            <span class="text-xs font-semibold text-slate-500">Arah berlawanan ditandai tanda minus (-)</span>
+                        </div>
+
+                        <!-- Real world illustration (SVG - Balloon Rocket / Person jumping) -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                            <span class="text-xs font-semibold text-slate-500">Contoh Visual: Orang Melompat</span>
+                            <div class="flex justify-center my-2">
+                                <svg class="w-32 h-24" viewBox="0 0 120 90" fill="none">
+                                    <!-- Pier -->
+                                    <rect x="0" y="60" width="60" height="30" fill="#94a3b8" />
+                                    <!-- Person jumping off pier -->
+                                    <circle cx="80" cy="25" r="8" fill="#1e293b"/>
+                                    <path d="M80 33 L85 50 L95 62" stroke="#1e293b" stroke-width="3"/>
+                                    <!-- Pushing Leg back to pier -->
+                                    <path d="M80 33 L62 50 L58 60" stroke="#1e293b" stroke-width="3"/>
+                                    <!-- Arms -->
+                                    <path d="M80 35 L95 25" stroke="#1e293b" stroke-width="3"/>
+                                    
+                                    <!-- Action Vector (Foot push on pier to the left) -->
+                                    <path d="M55 60 L30 60" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M35 55 L30 60 L35 65" stroke="#4f46e5" stroke-width="3"/>
+                                    <text x="25" y="50" fill="#4f46e5" font-size="8" font-weight="bold">F aksi (ke kiri)</text>
+                                    
+                                    <!-- Reaction Vector (Pier push person to the right/forward) -->
+                                    <path d="M60 60 L85 60" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M80 55 L85 60 L80 65" stroke="#ef4444" stroke-width="3"/>
+                                    <text x="65" y="73" fill="#ef4444" font-size="8" font-weight="bold">F reaksi (ke kanan)</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Text Explanation -->
+                    <div class="md:col-span-7 space-y-4 text-slate-600 text-sm sm:text-base">
+                        <p>
+                            Hukum III Newton sering disebut dengan <strong>Hukum Aksi-Reaksi</strong>. Ketika benda pertama memberikan gaya (aksi) kepada benda kedua, maka benda kedua akan seketika memberikan gaya yang sama besar (reaksi) kepada benda pertama, namun dengan <strong>arah yang berlawanan</strong>.
+                        </p>
+                        <p class="font-semibold text-slate-800">Syarat Pasangan Gaya Aksi-Reaksi:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Memiliki nilai/magnitudo gaya yang <strong>sama besar</strong>.</li>
+                            <li>Arahnya saling <strong>berlawanan arah</strong>.</li>
+                            <li>Bekerja pada <strong>dua benda yang berbeda</strong> (tidak saling meniadakan dalam satu benda).</li>
+                        </ul>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <p class="font-medium text-slate-800 text-xs sm:text-sm">
+                                <i class="fa-solid fa-rocket text-indigo-600 mr-1.5"></i>
+                                <strong>Mengapa Roket Dapat Meluncur?</strong> <br>
+                                Semburan gas panas bertekanan tinggi dari roket ke bawah adalah <strong>F-aksi</strong>. Sebagai reaksinya, gas mendorong bodi roket ke atas dengan kekuatan yang sama besar sebagai <strong>F-reaksi</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- 5. MATERI PAGE 5: RANGKUMAN MATERI         -->
+        <!-- ========================================== -->
+        <section id="page-materi-5" class="hidden transition-all duration-300">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 space-y-6">
+                <!-- Header -->
+                <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Bagian 5: Review Belajar</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950">Rangkuman Materi & Peta Konsep</h2>
+                    </div>
+                    <span class="text-sm font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">Halaman 5 dari 5</span>
+                </div>
+
+                <!-- Summary Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    
+                    <!-- Card 1: Penyebab Gerak -->
+                    <div class="p-5 bg-gradient-to-br from-slate-50 to-indigo-50/30 rounded-2xl border border-slate-100 space-y-2">
+                        <div class="flex items-center gap-2 text-indigo-600">
+                            <i class="fa-solid fa-circle-question text-lg"></i>
+                            <h3 class="font-bold text-base text-slate-900">1. Penyebab Benda Bergerak</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Benda dapat bergerak atau mengalami perubahan kecepatan dikarenakan adanya <strong>gaya luar netto (gaya bersih)</strong> yang bekerja pada benda tersebut. Tanpa adanya gaya eksternal, kondisi gerak tidak akan berubah.
+                        </p>
+                    </div>
+
+                    <!-- Card 2: Hukum I Newton -->
+                    <div class="p-5 bg-gradient-to-br from-slate-50 to-violet-50/30 rounded-2xl border border-slate-100 space-y-2">
+                        <div class="flex items-center gap-2 text-violet-600">
+                            <i class="fa-solid fa-scale-balanced text-lg"></i>
+                            <h3 class="font-bold text-base text-slate-900">2. Hukum I Newton (Inersia)</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Menjelaskan sifat <strong>kelembaman</strong> benda. Jika gaya bersih yang bekerja bernilai nol (<span class="font-bold text-indigo-600">ΣF = 0</span>), benda diam akan tetap diam dan benda bergerak akan mempertahankan gerak lurus beraturannya.
+                        </p>
+                    </div>
+
+                    <!-- Card 3: Hukum II Newton -->
+                    <div class="p-5 bg-gradient-to-br from-slate-50 to-emerald-50/30 rounded-2xl border border-slate-100 space-y-2">
+                        <div class="flex items-center gap-2 text-emerald-600">
+                            <i class="fa-solid fa-gauge-high text-lg"></i>
+                            <h3 class="font-bold text-base text-slate-900">3. Hukum II Newton (Dinamika)</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Menjelaskan hubungan besaran dinamika (<span class="font-bold text-emerald-600">F = m . a</span>).
+                            Percepatan (<span class="font-semibold">a</span>) berbanding lurus dengan gaya netto (<span class="font-semibold">F</span>) dan berbanding terbalik dengan massa benda (<span class="font-semibold">m</span>).
+                        </p>
+                    </div>
+
+                    <!-- Card 4: Hukum III Newton -->
+                    <div class="p-5 bg-gradient-to-br from-slate-50 to-rose-50/30 rounded-2xl border border-slate-100 space-y-2">
+                        <div class="flex items-center gap-2 text-rose-600">
+                            <i class="fa-solid fa-right-left text-lg"></i>
+                            <h3 class="font-bold text-base text-slate-900">4. Hukum III Newton (Aksi-Reaksi)</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Setiap ada gaya aksi, pasti ada gaya reaksi yang besarnya sama namun memiliki arah yang berlawanan (<span class="font-bold text-rose-600">F_aksi = -F_reaksi</span>). Kedua gaya ini selalu bekerja pada dua benda berbeda.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Prompt to Quiz Info Box -->
+                <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 flex items-center gap-4">
+                    <div class="bg-indigo-600 text-white p-3 rounded-xl">
+                        <i class="fa-solid fa-clipboard-question text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-indigo-900 text-sm">Sudah siap menguji pemahamanmu?</h4>
+                        <p class="text-xs text-indigo-700">Tekan tombol <strong>"Mulai Kuis"</strong> di kanan bawah untuk memulai evaluasi interaktif isi materi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- 6. QUIZ PAGE                               -->
+        <!-- ========================================== -->
+        <section id="page-quiz" class="hidden transition-all duration-300">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 space-y-6">
+                <!-- Header -->
+                <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Evaluasi Mandiri</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950">Uji Kompetensi Hukum Newton</h2>
+                    </div>
+                    <!-- Score tracker -->
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-progress-text" class="text-sm font-semibold text-slate-500">Soal 1 dari 5</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-indigo-600 h-full w-[20%] transition-all duration-300"></div>
+                </div>
+
+                <!-- Question Area -->
+                <div id="quiz-question-container" class="space-y-6">
+                    <div class="p-5 bg-indigo-50/50 rounded-2xl border border-indigo-100/50">
+                        <h3 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                            Loading pertanyaan...
+                        </h3>
+                    </div>
+
+                    <!-- Answers Options A-E -->
+                    <div class="grid grid-cols-1 gap-3" id="options-container">
+                        <!-- Option buttons will be dynamically rendered here -->
+                    </div>
+                </div>
+
+                <!-- Dynamic feedback overlay / message box (Avoids Alert) -->
+                <div id="feedback-message" class="hidden p-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300">
+                    <i id="feedback-icon" class="text-lg"></i>
+                    <span id="feedback-text"></span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- 7. QUIZ SCORE SUMMARY                       -->
+        <!-- ========================================== -->
+        <section id="page-summary" class="hidden transition-all duration-300">
+            <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 text-center space-y-6 max-w-xl mx-auto">
+                <div class="w-24 h-24 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto text-4xl animate-bounce">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                
+                <h2 class="text-3xl font-extrabold text-slate-900">Kuis Selesai!</h2>
+                <p class="text-slate-500 text-sm sm:text-base">Hebat! Kamu telah menyelesaikan seluruh rangkaian media pembelajaran ini.</p>
+                
+                <!-- Score Display -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 space-y-1">
+                    <span class="text-xs uppercase tracking-wider font-bold text-slate-400">Skor Akhir Kamu</span>
+                    <h3 class="text-5xl font-black text-indigo-600" id="final-score">100 / 100</h3>
+                    <p class="text-xs text-slate-500" id="final-evaluation">Kategori: Sangat Baik</p>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                    <button onclick="restartQuiz()" class="flex-1 py-3 px-5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl transition duration-150 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Ulangi Kuis
+                    </button>
+                    <button onclick="goToPage('cover')" class="flex-1 py-3 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition duration-150 shadow-md shadow-indigo-100 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-house"></i> Kembali ke Menu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER NAVIGATIONS -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-6">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row sm:justify-between items-center gap-4">
+            
+            <!-- Page Indicator or progress -->
+            <div class="text-slate-500 text-xs font-semibold" id="footer-status-text">
+                Dibuat untuk Pembelajaran Fisika Interaktif
+            </div>
+
+            <!-- Prev and Next Buttons -->
+            <div class="flex items-center gap-3 w-full sm:w-auto" id="footer-nav-buttons">
+                <button id="btn-prev" onclick="navigatePage('prev')" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-sm transition duration-150 disabled:opacity-40 disabled:pointer-events-none">
+                    <i class="fa-solid fa-chevron-left"></i> Sebelum
+                </button>
+                <button id="btn-next" onclick="navigatePage('next')" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-sm transition duration-150 shadow-md shadow-indigo-100">
+                    Selanjutnya <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Track the navigation state
+        const pagesOrder = [
+            'cover',
+            'materi-1',
+            'materi-2',
+            'materi-3',
+            'materi-4',
+            'materi-5', // Summary page index
+            'quiz',
+            'summary'
+        ];
+        
+        let currentPageIndex = 0;
+
+        // Quiz State & Data
+        const questions = [
+            {
+                id: 1,
+                question: "Sebuah balok diam di atas meja yang mendatar tanpa gesekan. Menurut Hukum I Newton, agar balok tersebut tetap dalam keadaan diam, maka...",
+                options: {
+                    A: "Harus selalu ditarik oleh gaya konstan ke kanan",
+                    B: "Jumlah total gaya (resultan gaya) yang bekerja pada balok harus sama dengan nol",
+                    C: "Gaya gravitasi yang bekerja pada balok harus dihilangkan",
+                    D: "Hanya boleh ada satu gaya yang bekerja pada balok",
+                    E: "Balok diletakkan di ruang hampa udara saja"
+                },
+                correct: "B",
+                explanation: "Sesuai Hukum I Newton (Kelembaman), benda akan tetap mempertahankan kondisi diamnya jika resultan gaya yang bekerja padanya bernilai nol (ΣF = 0)."
+            },
+            {
+                id: 2,
+                question: "Manakah di bawah ini yang merupakan PENYEBAB utama dari suatu benda mengalami perubahan gerakan atau mulai bergerak dari keadaan diam?",
+                options: {
+                    A: "Kecepatan awal yang sangat besar",
+                    B: "Massa benda yang sangat ringan",
+                    C: "Adanya gaya luar netto yang bekerja pada benda",
+                    D: "Bentuk benda yang bulat dan licin",
+                    E: "Energi potensial benda yang tinggi"
+                },
+                correct: "C",
+                explanation: "Gaya adalah tarikan atau dorongan. Gaya netto (gaya total) adalah agen penyebab utama benda mengalami percepatan atau perubahan keadaan gerak (TP-1)."
+            },
+            {
+                id: 3,
+                question: "Jika gaya dorong sebesar 20 N diberikan pada lemari bermassa 5 kg di atas lantai licin, berapakah percepatan yang dialami oleh lemari tersebut berdasarkan Hukum II Newton?",
+                options: {
+                    A: "2 m/s²",
+                    B: "4 m/s²",
+                    C: "15 m/s²",
+                    D: "25 m/s²",
+                    E: "100 m/s²"
+                },
+                correct: "B",
+                explanation: "Berdasarkan Hukum II Newton: a = F / m = 20 N / 5 kg = 4 m/s²."
+            },
+            {
+                id: 4,
+                question: "Dua buah benda A dan B ditarik dengan gaya yang sama besar. Jika massa benda A adalah dua kali massa benda B (mA = 2 mB), maka hubungan percepatan kedua benda tersebut adalah...",
+                options: {
+                    A: "Percepatan A sama dengan percepatan B",
+                    B: "Percepatan A dua kali dari percepatan B",
+                    C: "Percepatan A setengah kali dari percepatan B",
+                    D: "Percepatan A empat kali dari percepatan B",
+                    E: "Percepatan A tidak dapat ditentukan nilainya"
+                },
+                correct: "C",
+                explanation: "Berdasarkan Hukum II Newton, percepatan berbanding terbalik dengan massa (a = F/m). Jika massa A lebih besar (2x lipat), maka percepatannya akan menjadi lebih kecil yaitu setengah dari percepatan B (TP-2)."
+            },
+            {
+                id: 5,
+                question: "Ketika kita mendayung perahu, kita mendorong air ke arah belakang menggunakan dayung. Akibatnya perahu meluncur ke arah depan. Peristiwa ini merupakan aplikasi dari...",
+                options: {
+                    A: "Hukum I Newton karena perahu ingin diam",
+                    B: "Hukum II Newton karena massa dayung sangat ringan",
+                    C: "Hukum III Newton karena gaya dorong dayung ke air (aksi) menghasilkan gaya dorong air ke perahu (reaksi) dengan arah berlawanan",
+                    D: "Hukum gravitasi karena perahu mengambang di atas air",
+                    E: "Prinsip kelembaman benda"
+                },
+                correct: "C",
+                explanation: "Aktivitas mendayung mendorong air ke belakang (Aksi) menghasilkan reaksi dari air mendorong dayung/perahu ke depan (Reaksi) yang sama besar namun berlawanan arah. Ini merujuk pada Hukum III Newton."
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let answeredQuestions = {}; // To store user answers
+
+        // Initialize App on DOM Ready
+        window.onload = function() {
+            goToPage('cover');
+            updateTP2Sim();
+        }
+
+        // NAVIGATION LOGIC
+        function goToPage(pageId) {
+            // Find page index in array
+            const idx = pagesOrder.indexOf(pageId);
+            if (idx !== -1) {
+                currentPageIndex = idx;
+            }
+
+            // Hide all pages
+            pagesOrder.forEach(page => {
+                const element = document.getElementById(`page-${page}`);
+                if (element) {
+                    element.classList.add('hidden');
+                    element.classList.remove('block');
+                }
+            });
+
+            // Show selected page
+            const activePage = document.getElementById(`page-${pageId}`);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+                activePage.classList.add('block');
+            }
+
+            // Show or hide Top Nav Header
+            const topNav = document.getElementById('top-nav');
+            if (pageId === 'cover') {
+                topNav.classList.add('hidden');
+            } else {
+                topNav.classList.remove('hidden');
+            }
+
+            // Update Header Topic Badge Text based on active page
+            const topicBadge = document.getElementById('topic-badge');
+            if (pageId.startsWith('materi')) {
+                topicBadge.innerText = "Materi";
+                topicBadge.className = "font-bold text-slate-800 text-sm bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full border border-indigo-100";
+            } else if (pageId === 'quiz') {
+                topicBadge.innerText = "Uji Kompetensi";
+                topicBadge.className = "font-bold text-slate-800 text-sm bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full border border-amber-100";
+            } else if (pageId === 'summary') {
+                topicBadge.innerText = "Selesai";
+                topicBadge.className = "font-bold text-slate-800 text-sm bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-100";
+            }
+
+            // Control footer navigation visibility & labels
+            updateFooterNav();
+
+            // Special initializations based on page
+            if (pageId === 'quiz') {
+                loadQuestion(currentQuestionIdx);
+            }
+        }
+
+        // Navigation forward and backward
+        function navigatePage(direction) {
+            if (direction === 'next') {
+                if (currentPageIndex < pagesOrder.length - 1) {
+                    goToPage(pagesOrder[currentPageIndex + 1]);
+                }
+            } else if (direction === 'prev') {
+                if (currentPageIndex > 0) {
+                    goToPage(pagesOrder[currentPageIndex - 1]);
+                }
+            }
+        }
+
+        function updateFooterNav() {
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const footerStatus = document.getElementById('footer-status-text');
+
+            const currentId = pagesOrder[currentPageIndex];
+
+            // Default Text
+            footerStatus.innerText = "Pembelajaran Interaktif Fisika: Hukum Newton";
+
+            // If Cover
+            if (currentId === 'cover') {
+                document.getElementById('footer-nav-buttons').classList.add('invisible');
+                footerStatus.innerText = "Klik tombol 'Mulai Belajar' untuk memulai modul.";
+                return;
+            } else {
+                document.getElementById('footer-nav-buttons').classList.remove('invisible');
+            }
+
+            // Prevent going previous if on first element after cover
+            if (currentId === 'materi-1') {
+                btnPrev.disabled = true;
+            } else {
+                btnPrev.disabled = false;
+            }
+
+            // Custom behavior for next buttons inside Quiz & Summary
+            if (currentId === 'quiz') {
+                btnNext.disabled = true; // User must click option to advance
+                footerStatus.innerText = "Pilihlah salah satu jawaban yang menurut Anda benar.";
+            } else if (currentId === 'summary') {
+                btnNext.disabled = true;
+                btnPrev.disabled = true;
+                footerStatus.innerText = "Selamat, Anda sudah menyelesaikan materi Hukum Newton!";
+            } else {
+                btnNext.disabled = false;
+                // Change text if on final page of learning before Quiz
+                if (currentId === 'materi-5') {
+                    btnNext.innerHTML = `Mulai Kuis <i class="fa-solid fa-pencil ml-1"></i>`;
+                } else {
+                    btnNext.innerHTML = `Selanjutnya <i class="fa-solid fa-chevron-right"></i>`;
+                }
+            }
+        }
+
+        // INTERACTIVE SIMULATION: PART 1 (Tarikan & Dorongan)
+        function triggerForce(type) {
+            const box = document.getElementById('interactive-box');
+            const stateText = document.getElementById('box-state');
+            const vecRight = document.getElementById('vector-right');
+            const vecLeft = document.getElementById('vector-left');
+
+            // Reset vectors
+            vecRight.classList.add('hidden');
+            vecLeft.classList.add('hidden');
+
+            if (type === 'right') {
+                box.style.transform = 'translateX(50px)';
+                box.classList.remove('bg-indigo-600', 'bg-rose-600');
+                box.classList.add('bg-emerald-600');
+                stateText.innerText = 'Bergerak →';
+                vecRight.classList.remove('hidden');
+            } else if (type === 'left') {
+                box.style.transform = 'translateX(-120px)';
+                box.classList.remove('bg-indigo-600', 'bg-emerald-600');
+                box.classList.add('bg-rose-600');
+                stateText.innerText = '← Bergerak';
+                vecLeft.classList.remove('hidden');
+            } else {
+                box.style.transform = 'translateX(-50%)';
+                box.classList.remove('bg-emerald-600', 'bg-rose-600');
+                box.classList.add('bg-indigo-600');
+                stateText.innerText = 'Diam';
+            }
+        }
+
+        // INTERACTIVE SIMULATION: PART 3 (TP-2 Hukum II Newton Slider)
+        function updateTP2Sim() {
+            const force = parseFloat(document.getElementById('slider-force').value);
+            const mass = parseFloat(document.getElementById('slider-mass').value);
+            
+            // Calculate acceleration: a = F / m
+            const accel = force / mass;
+
+            // Update UI elements
+            document.getElementById('val-force').innerText = force;
+            document.getElementById('val-mass').innerText = mass;
+            document.getElementById('val-accel').innerText = accel.toFixed(2) + " m/s²";
+        }
+
+
+        // QUIZ SYSTEM
+        function loadQuestion(index) {
+            const q = questions[index];
+            const qProgressText = document.getElementById('quiz-progress-text');
+            const qProgressBar = document.getElementById('quiz-progress-bar');
+            const qText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const feedbackBox = document.getElementById('feedback-message');
+
+            // Reset Feedback Box
+            feedbackBox.classList.add('hidden');
+            feedbackBox.className = "hidden p-4 rounded-xl font-bold flex items-center gap-3 transition-all duration-300";
+
+            // Update Progress UI
+            qProgressText.innerText = `Soal ${index + 1} dari ${questions.length}`;
+            qProgressBar.style.width = `${((index + 1) / questions.length) * 100}%`;
+
+            // Set Question Text
+            qText.innerText = q.question;
+
+            // Render Option Buttons A-E
+            optionsContainer.innerHTML = '';
+            for (const [key, value] of Object.entries(q.options)) {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 flex items-center gap-4 transition duration-150 font-medium text-slate-700 bg-white shadow-sm";
+                btn.id = `option-${key}`;
+                btn.onclick = () => selectAnswer(key);
+
+                // Option badge (A, B, C, etc.)
+                const badge = document.createElement('span');
+                badge.className = "badge-lbl bg-slate-100 text-slate-700 font-bold w-8 h-8 rounded-lg flex items-center justify-center border border-slate-200 shrink-0";
+                badge.innerText = key;
+
+                // Option content text
+                const text = document.createElement('span');
+                text.className = "text-sm sm:text-base";
+                text.innerText = value;
+
+                btn.appendChild(badge);
+                btn.appendChild(text);
+                optionsContainer.appendChild(btn);
+            }
+        }
+
+        function selectAnswer(selectedKey) {
+            const currentQ = questions[currentQuestionIdx];
+            const optionsContainer = document.getElementById('options-container');
+            const optionButtons = optionsContainer.getElementsByClassName('option-btn');
+            
+            // Disable all buttons to prevent clicking again
+            for (let btn of optionButtons) {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-500', 'hover:bg-indigo-50/50');
+            }
+
+            const feedbackBox = document.getElementById('feedback-message');
+            const feedbackText = document.getElementById('feedback-text');
+            const feedbackIcon = document.getElementById('feedback-icon');
+
+            const selectedBtn = document.getElementById(`option-${selectedKey}`);
+            const correctBtn = document.getElementById(`option-${currentQ.correct}`);
+
+            const isCorrect = (selectedKey === currentQ.correct);
+
+            if (isCorrect) {
+                score += 20; // 20 points per correct question (total 5 questions = 100 max)
+                
+                // Add success styling to selected button
+                selectedBtn.className = "option-btn w-full text-left p-4 rounded-xl border-emerald-500 bg-emerald-50/50 flex items-center gap-4 transition duration-150 font-semibold text-emerald-800 shadow-sm";
+                selectedBtn.querySelector('.badge-lbl').className = "bg-emerald-500 text-white font-bold w-8 h-8 rounded-lg flex items-center justify-center border border-emerald-400 shrink-0";
+                
+                // Show Correct Message
+                feedbackBox.classList.remove('hidden');
+                feedbackBox.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-100');
+                feedbackText.innerHTML = `Jawaban Anda BENAR! <br><span class="font-normal text-xs text-emerald-700">${currentQ.explanation}</span>`;
+                feedbackIcon.className = "fa-solid fa-circle-check text-emerald-600";
+            } else {
+                // Add error styling to selected button
+                selectedBtn.className = "option-btn w-full text-left p-4 rounded-xl border-rose-500 bg-rose-50/50 flex items-center gap-4 transition duration-150 font-semibold text-rose-800 shadow-sm";
+                selectedBtn.querySelector('.badge-lbl').className = "bg-rose-500 text-white font-bold w-8 h-8 rounded-lg flex items-center justify-center border border-rose-400 shrink-0";
+                
+                // Highlight correct button
+                correctBtn.className = "option-btn w-full text-left p-4 rounded-xl border-emerald-500 bg-emerald-50/50 flex items-center gap-4 transition duration-150 font-semibold text-emerald-800 shadow-sm";
+                correctBtn.querySelector('.badge-lbl').className = "bg-emerald-500 text-white font-bold w-8 h-8 rounded-lg flex items-center justify-center border border-emerald-400 shrink-0";
+
+                // Show Wrong Message
+                feedbackBox.classList.remove('hidden');
+                feedbackBox.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-100');
+                feedbackText.innerHTML = `Jawaban Anda SALAH! Jawaban yang benar adalah ${currentQ.correct}. <br><span class="font-normal text-xs text-rose-700">${currentQ.explanation}</span>`;
+                feedbackIcon.className = "fa-solid fa-circle-xmark text-rose-600";
+            }
+
+            // AUTO NAVIGATION to next question after 2.5 seconds delay
+            setTimeout(() => {
+                currentQuestionIdx++;
+                if (currentQuestionIdx < questions.length) {
+                    loadQuestion(currentQuestionIdx);
+                } else {
+                    // Show Summary
+                    showSummary();
+                }
+            }, 2500);
+        }
+
+        function showSummary() {
+            goToPage('summary');
+            
+            // Set final scores
+            const scoreDisplay = document.getElementById('final-score');
+            const evaluationText = document.getElementById('final-evaluation');
+
+            scoreDisplay.innerText = `${score} / 100`;
+
+            if (score === 100) {
+                evaluationText.innerText = "Kategori: Sempurna! Kamu memahami semua materi dengan baik.";
+                evaluationText.className = "text-xs font-semibold text-emerald-600";
+            } else if (score >= 80) {
+                evaluationText.innerText = "Kategori: Sangat Baik! Pemahamanmu luar biasa.";
+                evaluationText.className = "text-xs font-semibold text-teal-600";
+            } else if (score >= 60) {
+                evaluationText.innerText = "Kategori: Cukup Baik. Ayo ulas kembali materi yang kurang dipahami.";
+                evaluationText.className = "text-xs font-semibold text-amber-600";
+            } else {
+                evaluationText.innerText = "Kategori: Perlu Belajar Lagi. Baca modul dan ulangi kuisnya ya!";
+                evaluationText.className = "text-xs font-semibold text-rose-600";
+            }
+        }
+
+        function restartQuiz() {
+            score = 0;
+            currentQuestionIdx = 0;
+            goToPage('quiz');
+        }
+    </script>
+</body>
+</html>
